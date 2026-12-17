@@ -31,6 +31,7 @@
       p3t: 'Clean lobbies', p3: 'Our own anti-cheat watches every hit, every shot through a wall, every impossible move.',
       early: 'Early access', earlyNote: 'The game is still in development. What you see does not reflect the final edition.',
       title: 'Vision Arena · Official Launch', titleLive: 'Vision Arena · Live now',
+      gate: 'Enter the arena', gateNote: 'Tap anywhere · sound on',
     },
     ar: {
       soundOn: 'تشغيل الصوت', soundOff: 'إيقاف الصوت', kicker: 'الإطلاق الرسمي', tagline: 'قتال تنافسي على FiveM. الساحة تفتح بعد',
@@ -45,6 +46,7 @@
       p3t: 'سيرفر نظيف', p3: 'نظام مكافحة الغش الخاص فينا يراقب كل إصابة وكل طلقة من ورا الجدار وكل حركة مستحيلة.',
       early: 'وصول مبكر', earlyNote: 'اللعبة لسه قيد التطوير. اللي تشوفه الحين ما يمثل النسخة النهائية.',
       title: 'Vision Arena · الإطلاق الرسمي', titleLive: 'Vision Arena · متاحة الآن',
+      gate: 'ادخل الساحة', gateNote: 'اضغط في أي مكان · الصوت يشتغل',
     },
   };
   const MODES = [
@@ -247,7 +249,7 @@
   // The first touch anywhere starts the score, unless it was turned off before.
   const wake = (e) => {
     if (e && e.target && soundBtn.contains(e.target)) return; // the button itself decides
-    if (!music.on && !mutedByUser) { music.setOn(true); soundLabel(); }
+    if (!mutedByUser) { music.setOn(true); music.wake(); soundLabel(); }
     window.removeEventListener('pointerdown', wake);
     window.removeEventListener('keydown', wake);
   };
@@ -320,6 +322,30 @@
   document.querySelectorAll('.pre .title .w1').forEach((w) => {
     w.innerHTML = [...w.textContent].map((c, i) => `<span class="ch" style="animation-delay:${450 + i * 60}ms">${c}</span>`).join('');
   });
+
+  // ── sound on by default ────────────────────────────────────────────────────
+  // Start the score at once. Most browsers hold it until the first tap: then a way-in screen asks for that tap.
+  const gate = $('gate');
+  function openGate() {
+    if (gate.hidden) return;
+    music.setOn(true);
+    music.wake();
+    soundLabel();
+    gate.classList.add('is-out');
+    setTimeout(() => { gate.hidden = true; }, 750);
+  }
+  gate.addEventListener('click', openGate);
+  gate.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') openGate(); });
+  if (!mutedByUser) {
+    music.setOn(true);
+    soundLabel();
+    setTimeout(() => {
+      if (music.state() !== 'running' && !mutedByUser) {
+        gate.hidden = false;
+        gate.focus({ preventScroll: true });
+      }
+    }, 250);
+  }
 
   // ── go ─────────────────────────────────────────────────────────────────────
   setLang(lang);

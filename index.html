@@ -140,6 +140,13 @@
   <i class="wipe" aria-hidden="true"></i><i class="wipe" aria-hidden="true"></i>
   <div class="toast" id="toast" role="status"></div>
 
+  <!-- shown only when the browser holds the sound until a tap -->
+  <button type="button" class="gate" id="gate" hidden>
+    <span class="gate-logo"><i></i><img src="assets/logo.webp" alt="" width="200" height="200"></span>
+    <b class="gate-go"><svg viewBox="0 0 24 24" class="icon is-fill"><path d="M7 4.5v15l12.5-7.5z"/></svg><span data-t="gate">Enter the arena</span></b>
+    <small data-t="gateNote">Tap anywhere · sound on</small>
+  </button>
+
   <script src="sky.js"></script>
   <script src="music.js"></script>
   <script src="app.js"></script>

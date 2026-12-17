@@ -256,9 +256,14 @@
       })();
     }
     if (!ctx) return;
-    if (ctx.state === 'suspended') await ctx.resume().catch(() => undefined);
     master.gain.setTargetAtTime(on ? music.volume * BOOST : 0, ctx.currentTime, on ? 0.6 : 0.15);
+    // Without a tap the browser may hold this promise until one comes: never wait on it.
+    if (ctx.state === 'suspended') ctx.resume().catch(() => undefined);
   };
+
+  /** 'running' once the browser lets it play; 'suspended' while it waits for a tap. */
+  music.state = () => (ctx ? ctx.state : 'none');
+  music.wake = () => { if (ctx && ctx.state !== 'running') ctx.resume().catch(() => undefined); };
 
   window.visionMusic = music;
 })();

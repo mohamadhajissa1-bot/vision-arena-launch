@@ -132,6 +132,7 @@ void main() {
 
     rings = rings.filter((g) => (g.life += dt) < g.max);
     rings.forEach((g) => {
+      if (g.life <= 0) return; // a ring that starts a little later
       const k = g.life / g.max;
       pen.globalAlpha = (1 - k) ** 1.6;
       pen.strokeStyle = g.colour;

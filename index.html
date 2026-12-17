@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vision Arena · Official Launch</title>
+  <meta name="description" content="Vision Arena, competitive PvP on FiveM, launches Thursday 17 December at 10:00 PM Egypt time / 3:00 PM New Jersey time.">
+  <meta name="theme-color" content="#060607">
+  <meta property="og:title" content="Vision Arena · Official Launch">
+  <meta property="og:description" content="The arena opens Thursday 17 December · 10:00 PM Egypt / 3:00 PM New Jersey.">
+  <meta property="og:image" content="assets/logo.webp">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Noto+Sans+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="scan" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="#" aria-label="Vision Arena">
+      <img src="assets/logo.webp" alt="" width="44" height="44">
+      <span><b>VISION</b><b>ARENA</b></span>
+    </a>
+    <span class="grow"></span>
+    <div class="chip is-lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="on">EN</button><button type="button" data-lang="ar">ع</button>
+    </div>
+    <button type="button" class="chip is-sound" id="sound" aria-pressed="false">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span data-t="soundOn">Sound on</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="emblem" id="emblem" aria-hidden="true">
+        <i class="claw"></i><i class="claw"></i>
+        <svg class="ring" viewBox="0 0 400 400">
+          <circle class="ring-dots" cx="200" cy="200" r="192"/>
+          <circle class="ring-base" cx="200" cy="200" r="178"/>
+          <circle class="ring-fill" id="ring" cx="200" cy="200" r="178" pathLength="100"/>
+        </svg>
+        <i class="halo"></i>
+        <img src="assets/logo.webp" alt="" draggable="false">
+        <i class="eye"></i>
+      </div>
+
+      <!-- before the launch -->
+      <div class="pre" id="pre">
+        <p class="kicker"><i class="tiger"></i><span data-t="kicker">Official launch</span><i class="tiger is-flip"></i></p>
+        <h1 class="title" aria-label="Vision Arena"><span class="w1">VISION</span><span class="w2">ARENA</span></h1>
+        <p class="tagline" data-t="tagline">Competitive PvP on FiveM. The arena opens in</p>
+
+        <div class="count" id="count" role="timer" aria-live="off">
+          <div class="unit"><div class="digits" id="d-days"></div><small data-t="days">Days</small></div>
+          <i class="sep" aria-hidden="true"></i>
+          <div class="unit"><div class="digits" id="d-hours"></div><small data-t="hours">Hours</small></div>
+          <i class="sep" aria-hidden="true"></i>
+          <div class="unit"><div class="digits" id="d-mins"></div><small data-t="minutes">Minutes</small></div>
+          <i class="sep" aria-hidden="true"></i>
+          <div class="unit is-sec"><div class="digits" id="d-secs"></div><small data-t="seconds">Seconds</small></div>
+        </div>
+
+        <div class="when">
+          <span class="pill is-date" id="w-date">Thu 17 Dec</span>
+          <span class="pill"><b id="w-cairo">10:00 PM</b> <span data-t="egypt">Egypt</span></span>
+          <span class="pill"><b id="w-nj">3:00 PM</b> <span data-t="nj">New Jersey</span></span>
+          <span class="pill is-local"><b id="w-local"></b> <span data-t="yours">your time</span></span>
+        </div>
+
+        <div class="actions">
+          <a class="btn is-ghost" id="calendar" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" class="icon"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+            <span data-t="calendar">Add to calendar</span>
+          </a>
+          <button type="button" class="btn is-ghost" data-copy>
+            <svg viewBox="0 0 24 24" class="icon"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>
+            <span data-t="copy">Copy server address</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- after the launch -->
+      <div class="live" id="live" hidden>
+        <p class="kicker"><i class="tiger"></i><span data-t="liveKicker">The wait is over</span><i class="tiger is-flip"></i></p>
+        <h1 class="title is-live" aria-label="Vision Arena is live"><span class="w1">VISION ARENA</span><span class="w2">IS LIVE</span></h1>
+        <p class="tagline" data-t="liveTag">Early access is open. The arena is waiting for you.</p>
+        <a class="play" id="play" href="fivem://connect/194.45.197.64:30120">
+          <span class="play-ring" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 24" class="icon is-fill"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+          <span data-t="play">Play now</span>
+        </a>
+        <div class="help">
+          <span data-t="help">Needs FiveM. Not opening? In FiveM press F8 and type</span>
+          <button type="button" class="code" data-copy><span>connect 194.45.197.64:30120</span>
+            <svg viewBox="0 0 24 24" class="icon"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>
+          </button>
+          <a href="https://fivem.net/" target="_blank" rel="noopener" data-t="getFivem">Get FiveM</a>
+        </div>
+      </div>
+
+      <a class="down" href="#modes" aria-label="More"><i></i></a>
+    </section>
+
+    <section class="stats reveal" aria-label="Vision Arena in numbers">
+      <div><b>5</b><span data-t="sModes">game modes</span></div>
+      <div><b>25</b><span data-t="sArenas">official arenas</span></div>
+      <div><b>50</b><span data-t="sLevels">levels to climb</span></div>
+      <div><b>10</b><span data-t="sPrestige">prestiges</span></div>
+      <div><b>8v8</b><span data-t="sBig">biggest fights</span></div>
+    </section>
+
+    <section class="modes" id="modes">
+      <div class="head reveal"><h2 data-t="modesTitle">Choose your fight</h2><i class="tiger"></i></div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="pillars">
+      <article class="reveal"><span class="n">01</span><h3 data-t="p1t">Pure skill</h3><p data-t="p1">Same guns, same rules. No roleplay, no grind for power: only aim, movement and nerve.</p></article>
+      <article class="reveal"><span class="n">02</span><h3 data-t="p2t">Ranked</h3><p data-t="p2">Climb Ascension, a hidden skill rating that matches you with players at your level.</p></article>
+      <article class="reveal"><span class="n">03</span><h3 data-t="p3t">Clean lobbies</h3><p data-t="p3">Our own anti-cheat watches every hit, every shot through a wall, every impossible move.</p></article>
+    </section>
+
+    <footer class="foot">
+      <p class="early"><b data-t="early">Early access</b><span data-t="earlyNote">The game is still in development. What you see does not reflect the final edition.</span></p>
+      <p class="copy">© 2026 Vision Arena</p>
+    </footer>
+  </main>
+
+  <!-- the last ten seconds -->
+  <div class="final" id="final" aria-hidden="true"><b id="final-n"></b></div>
+  <!-- the launch -->
+  <i class="flash" aria-hidden="true"></i>
+  <i class="wipe" aria-hidden="true"></i><i class="wipe" aria-hidden="true"></i>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="sky.js"></script>
+  <script src="music.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
